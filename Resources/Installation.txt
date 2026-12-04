@@ -1,0 +1,51 @@
+VELAR CORE – Room correction for macOS
+======================================
+
+Requirements
+- macOS 13 (Ventura) or newer, Apple Silicon or Intel
+- BlackHole 2ch (free virtual sound card). Without it, no sound reaches Velar Core.
+  In Terminal:  brew install blackhole-2ch
+  or the installer from https://existential.audio/blackhole/
+  Restart the Mac once afterwards.
+
+Installation
+1. Drag "Velar Core" into the "Applications" folder next to it.
+2. Start Velar Core from the Applications folder.
+
+First launch: security prompt
+This build is not notarized by Apple, so macOS blocks it the first time you open it
+("Apple could not verify …"). To open it anyway:
+- macOS 13 / 14: right-click the app › Open › click "Open" again.
+- macOS 15 and newer: start the app once and close the message, then go to
+  System Settings › Privacy & Security and click "Open Anyway" at the bottom.
+- Or in Terminal:
+  xattr -dr com.apple.quarantine "/Applications/Velar Core.app"
+This is needed only once.
+
+Microphone access
+On first launch macOS asks for microphone access. Please allow it – Velar Core reads the
+signal of BlackHole this way. No microphone is used and nothing is recorded.
+
+Getting started
+- Velar Core routes the system output through BlackHole automatically and plays it on your
+  speakers, headphones or audio interface.
+- Open the settings with the gear at the bottom right. Under "Rooms / Speakers" you create
+  an entry for each room or speaker and choose its correction: convolution filters
+  (WAV files, several sample rates are detected automatically) or a parametric equalizer.
+- Output device, level, filters and sample rate are saved with each Room / Speaker.
+  If its output device is not connected (e.g. Bluetooth headphones switched off),
+  Velar Core plays nothing and connects automatically as soon as the device is back.
+- Several speakers with crossovers (e.g. 2.1 or active two-way) are set up as a
+  speaker system in the settings.
+- Click "Velar.Audio" at the bottom of the main window for the goniometer,
+  click "Velar Core" at the top for the spectrum analyzer.
+
+License
+Velar Core is free software under the GNU General Public License, version 3 or later
+(see "License (GPL-3.0).txt"). It comes with ABSOLUTELY NO WARRANTY. The source code is
+linked in the app: click the person icon at the top right of the settings window.
+The loudness filter design comes from libebur128 (MIT license), see "Third-Party Notices.txt".
+
+Uninstall
+Quit Velar Core, delete it from Applications and, if you like, the folder
+~/Library/Application Support/Velar Core (rooms, filters and settings).

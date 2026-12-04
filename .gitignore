@@ -1,0 +1,11 @@
+# Build output (contains paths from your Mac)
+/build/
+/.build/
+# Per-user Xcode settings (folder names contain your macOS user name)
+/.swiftpm/
+xcuserdata/
+*.xcuserstate
+# Finder files
+.DS_Store
+# Optional personal photo for the About window
+/Resources/AboutPhoto.png
